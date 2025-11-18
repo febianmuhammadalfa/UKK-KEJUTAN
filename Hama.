@@ -1,0 +1,25 @@
+<?php
+include 'koneksi.php';
+
+// Pastikan ada parameter id
+if (isset($_GET['id'])) {
+    $id = intval($_GET['id']); // Mengamankan id agar hanya angka
+
+    // Hapus data berdasarkan ID
+    $hapus = mysqli_query($conn, "DELETE FROM rrq WHERE id = $id");
+
+    if ($hapus) {
+        // Jika berhasil
+        header("Location: index.php?status=deleted");
+        exit;
+    } else {
+        // Jika gagal
+        header("Location: index.php?status=error");
+        exit;
+    }
+} else {
+    // Jika tidak ada id di URL
+    header("Location: index.php");
+    exit;
+}
+?>
